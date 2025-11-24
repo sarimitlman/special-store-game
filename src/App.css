@@ -1,0 +1,62 @@
+/* App.css - עיצוב גלובלי למשחק */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* איפוס כללי */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* פונטים ברירת מחדל */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  direction: rtl;
+  text-align: right;
+}
+
+/* מניעת scroll אופקי */
+html, body {
+  overflow-x: hidden;
+}
+
+/* נגישות - פוקוס */
+button:focus,
+input:focus {
+  outline: 3px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* כפתורים כלליים */
+button {
+  font-family: inherit;
+}
+
+/* תמונות responsive */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* נגישות - הסתרה ויזואלית אבל נשמרת לקוראי מסך */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

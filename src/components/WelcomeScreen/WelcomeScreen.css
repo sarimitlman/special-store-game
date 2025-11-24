@@ -1,0 +1,106 @@
+/* מסך מלא עם רקע צבעוני */
+.welcome-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+/* תיבה לבנה באמצע המסך */
+.welcome-content {
+  text-align: center;
+  background: white;
+  padding: 60px 40px;
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 600px;
+  animation: fadeIn 0.6s ease-in;
+}
+
+/* אייקון עגלת הקניות */
+.welcome-title {
+  font-size: 100px;
+  margin: 0 0 20px 0;
+  animation: bounce 1s infinite;
+}
+
+/* כותרת ראשית */
+.welcome-subtitle {
+  font-size: 42px;
+  color: #333;
+  margin: 0 0 20px 0;
+  font-weight: bold;
+}
+
+/* תיאור */
+.welcome-description {
+  font-size: 24px;
+  color: #666;
+  margin: 0 0 40px 0;
+  line-height: 1.6;
+}
+
+/* כפתור התחלה */
+.welcome-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 20px 50px;
+  font-size: 28px;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+/* אפקט ריחוף על הכפתור */
+.welcome-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+}
+
+/* אפקט לחיצה */
+.welcome-button:active {
+  transform: translateY(-1px);
+}
+
+/* אנימציה של הופעה */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* אנימציה של קפיצה */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* התאמה למסכים קטנים */
+@media (max-width: 768px) {
+  .welcome-subtitle {
+    font-size: 32px;
+  }
+  
+  .welcome-description {
+    font-size: 20px;
+  }
+  
+  .welcome-button {
+    font-size: 24px;
+    padding: 18px 40px;
+  }
+}

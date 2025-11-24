@@ -1,0 +1,122 @@
+/* תיבת הארנק */
+.wallet {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  margin-bottom: 30px;
+}
+
+/* צבעים שונים לפי יתרה */
+.wallet-green {
+  border: 4px solid #4CAF50;
+}
+
+.wallet-yellow {
+  border: 4px solid #FFC107;
+}
+
+.wallet-orange {
+  border: 4px solid #FF9800;
+}
+
+.wallet-red {
+  border: 4px solid #F44336;
+}
+
+/* כותרת */
+.wallet-header {
+  margin-bottom: 20px;
+}
+
+.wallet-title {
+  font-size: 32px;
+  margin: 0;
+  text-align: center;
+  color: #333;
+}
+
+/* הצגת הסכום */
+.wallet-amount {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.amount-value {
+  font-size: 56px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* פס התקדמות */
+.wallet-bar {
+  width: 100%;
+  height: 40px;
+  background: #f0f0f0;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0;
+  position: relative;
+}
+
+.wallet-fill {
+  height: 100%;
+  transition: width 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+}
+
+.wallet-fill-green {
+  background: linear-gradient(90deg, #4CAF50, #66BB6A);
+}
+
+.wallet-fill-yellow {
+  background: linear-gradient(90deg, #FFC107, #FFD54F);
+}
+
+.wallet-fill-orange {
+  background: linear-gradient(90deg, #FF9800, #FFB74D);
+}
+
+.wallet-fill-red {
+  background: linear-gradient(90deg, #F44336, #E57373);
+}
+
+.percentage-text {
+  font-size: 20px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* הודעת סטטוס */
+.wallet-status {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #f8f9fa;
+}
+
+/* התאמה למסכים קטנים */
+@media (max-width: 768px) {
+  .wallet {
+    padding: 20px;
+  }
+
+  .wallet-title {
+    font-size: 28px;
+  }
+
+  .amount-value {
+    font-size: 42px;
+  }
+
+  .wallet-status {
+    font-size: 20px;
+  }
+}

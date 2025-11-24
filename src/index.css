@@ -1,0 +1,48 @@
+/* index.css - איפוס גלובלי */
+:root {
+  font-family: 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  direction: rtl;
+  text-align: right;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ברירת מחדל לכפתורים */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ברירת מחדל לקישורים */
+a {
+  text-decoration: none;
+  color: inherit;
+}

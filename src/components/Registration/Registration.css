@@ -1,0 +1,146 @@
+/* רקע צבעוני */
+.registration-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  padding: 20px;
+}
+
+/* תיבה לבנה למילוי הפרטים */
+.registration-content {
+  background: white;
+  padding: 50px 40px;
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  width: 100%;
+  animation: slideIn 0.5s ease-out;
+}
+
+/* כותרת */
+.registration-title {
+  font-size: 48px;
+  color: #333;
+  margin: 0 0 10px 0;
+  text-align: center;
+}
+
+/* כותרת משנה */
+.registration-subtitle {
+  font-size: 24px;
+  color: #666;
+  text-align: center;
+  margin: 0 0 40px 0;
+}
+
+/* הטופס */
+.registration-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* קבוצת שדה קלט */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* תווית השדה */
+.input-label {
+  font-size: 22px;
+  color: #333;
+  font-weight: bold;
+}
+
+/* שדה הקלט */
+.username-input {
+  padding: 20px;
+  font-size: 24px;
+  border: 3px solid #ddd;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+/* אפקט פוקוס על שדה הקלט */
+.username-input:focus {
+  outline: none;
+  border-color: #f5576c;
+  box-shadow: 0 0 0 4px rgba(245, 87, 108, 0.2);
+}
+
+/* הודעת שגיאה */
+.error-message {
+  background: #ffe6e6;
+  color: #d00;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 18px;
+  text-align: center;
+  border: 2px solid #d00;
+  animation: shake 0.5s ease-in-out;
+}
+
+/* כפתור הרשמה */
+.register-button {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  border: none;
+  padding: 20px;
+  font-size: 26px;
+  font-weight: bold;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+/* כפתור מושבת */
+.register-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* אפקט ריחוף */
+.register-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+}
+
+/* אנימציה של כניסה מהצד */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* אנימציה של רעידה */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+/* התאמה למסכים קטנים */
+@media (max-width: 768px) {
+  .registration-content {
+    padding: 40px 30px;
+  }
+  
+  .registration-title {
+    font-size: 38px;
+  }
+  
+  .username-input {
+    font-size: 20px;
+  }
+}
