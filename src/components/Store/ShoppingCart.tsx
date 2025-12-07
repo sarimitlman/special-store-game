@@ -1,19 +1,36 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import './ShoppingCart.css';
 import { formatPrice, calculateTotal } from '../../utils/calculations';
 import type { ShoppingCartProps } from '../../types';
 
 const ShoppingCart: React.FC<ShoppingCartProps> = ({ items, onRemoveItem, onUpdateQuantity }) => {
   const total = calculateTotal(items);
+  const [fallingItems, setFallingItems] = useState<number[]>([]);
+
+  // זיהוי מוצרים חדשים שנוספו
+  useEffect(() => {
+    if (items.length > 0) {
+      const latestItemId = items[items.length - 1].id;
+      setFallingItems(prev => [...prev, latestItemId]);
+      
+      // הסרת האנימציה אחרי שהיא הסתיימה
+      setTimeout(() => {
+        setFallingItems(prev => prev.filter(id => id !== latestItemId));
+      }, 1000);
+    }
+  }, [items.length]);
 
   if (items.length === 0) {
     return (
       <div className="shopping-cart shopping-cart-empty">
-        <h3 className="cart-title">🛒 העגלה שלי</h3>
+        <h3 className="cart-title">🛒 הָעֲגָלָה שֶׁלִּי</h3>
         <div className="empty-cart-message">
-          <p className="empty-cart-icon">🛒</p>
-          <p className="empty-cart-text">העגלה ריקה</p>
-          <p className="empty-cart-hint">הוסף מוצרים מהרשימה!</p>
+          <div className="empty-cart-animation">
+            <p className="empty-cart-icon">🛒</p>
+            <div className="empty-cart-sparkles">✨</div>
+          </div>
+          <p className="empty-cart-text">הָעֲגָלָה רֵיקָה</p>
+          <p className="empty-cart-hint">הוֹסֵף מוּצָרִים מֵהָרְשִׁימָה! 👆</p>
         </div>
       </div>
     );
@@ -21,15 +38,61 @@ const ShoppingCart: React.FC<ShoppingCartProps> = ({ items, onRemoveItem, onUpda
 
   return (
     <div className="shopping-cart">
-      <h3 className="cart-title">🛒 העגלה שלי ({items.length})</h3>
+      {/* עגלה ויזואלית - עגלת קניות אמיתית */}
+      <div className="cart-visual">
+        <div className="cart-icon-large">
+          {/* המוצרים בתוך העגלה - בבלגן */}
+          <div className="products-in-cart">
+            {items.slice(0, 12).map((item, index) => {
+              // סיבוב אקראי לכל מוצר
+              const randomRotations = [-18, -12, -8, -5, 5, 8, 10, 12, 15, 18, -15, 6];
+              const randomTranslateY = [5, -3, 8, -5, 3, 6, -4, 7, -2, 4, 9, -6];
+              const rotation = randomRotations[index % randomRotations.length];
+              const translateY = randomTranslateY[index % randomTranslateY.length];
+              
+              return (
+                <div 
+                  key={`${item.id}-${index}`} 
+                  className="mini-product"
+                  style={{
+                    animationDelay: `${index * 0.12}s`,
+                    transform: `rotate(${rotation}deg) translateY(${translateY}px)`,
+                    gridColumn: index % 3 === 1 ? 'span 1' : 'auto',
+                  }}
+                >
+                  {item.icon}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div className="cart-badge">{items.length}</div>
+      </div>
+
+      <h3 className="cart-title">🛒 הָעֲגָלָה שֶׁלִּי ({items.length}) 🛒</h3>
       
       <div className="cart-items">
-        {items.map((item) => (
-          <div key={item.id} className="cart-item">
-            <div className="cart-item-info">
-              <h4 className="cart-item-name">{item.name}</h4>
-              <p className="cart-item-price">{formatPrice(item.price)}</p>
-            </div>
+        {items.map((item) => {
+          const isFalling = fallingItems.includes(item.id);
+          
+          return (
+            <div 
+              key={item.id} 
+              className={`cart-item ${isFalling ? 'cart-item-falling' : ''}`}
+            >
+              {/* אפקט כוכבים כשמוצר נופל */}
+              {isFalling && (
+                <div className="falling-stars">
+                  <span className="star-particle">⭐</span>
+                  <span className="star-particle">✨</span>
+                  <span className="star-particle">🌟</span>
+                </div>
+              )}
+
+              <div className="cart-item-info">
+                <h4 className="cart-item-name">{item.name}</h4>
+                <p className="cart-item-price">{formatPrice(item.price)}</p>
+              </div>
             
             {/* בקרות כמות */}
             <div className="quantity-controls">
@@ -53,7 +116,7 @@ const ShoppingCart: React.FC<ShoppingCartProps> = ({ items, onRemoveItem, onUpda
             
             {/* מחיר כולל */}
             <div className="item-total">
-              <span className="item-total-label">סה"כ:</span>
+              <span className="item-total-label">סְכוּם:</span>
               <span className="item-total-price">{formatPrice(item.price * item.quantity)}</span>
             </div>
             
@@ -63,16 +126,17 @@ const ShoppingCart: React.FC<ShoppingCartProps> = ({ items, onRemoveItem, onUpda
               onClick={() => onRemoveItem(item.id)}
               aria-label={`הסר ${item.name} מהעגלה`}
             >
-              🗑️ הסר
+              🗑️ הָסֵר
             </button>
-          </div>
-        ))}
+            </div>
+          );
+        })}
       </div>
       
       {/* סיכום */}
       <div className="cart-summary">
         <div className="cart-total">
-          <span className="total-label">סה"כ לתשלום:</span>
+          <span className="total-label">סְכוּם כּוֹלֵל לְתַשְׁלוּם:</span>
           <span className="total-amount">{formatPrice(total)}</span>
         </div>
       </div>

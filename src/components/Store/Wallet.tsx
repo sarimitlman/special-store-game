@@ -8,44 +8,32 @@ const Wallet: React.FC<WalletProps> = ({ currentAmount, initialAmount }) => {
   const color = getWalletColor(currentAmount, initialAmount);
   const percentage = Math.round((currentAmount / initialAmount) * 100);
 
-  // פונקציה לקבלת הודעת סטטוס
-  const getStatusMessage = (): string => {
-    if (percentage >= 75) return '✅ יש לך הרבה כסף!';
-    if (percentage >= 50) return '⚠️ נשאר קצת כסף';
-    if (percentage >= 25) return '⚠️ הכסף אוזל!';
-    return '🚨 כמעט לא נשאר כסף!';
-  };
+  // חישוב מספר הפסים (10 פסים)
+  const totalBars = 10;
+  const filledBars = Math.ceil((percentage / 100) * totalBars);
 
   return (
-    <div className={`wallet wallet-${color}`}>
-      {/* כותרת הארנק */}
-      <div className="wallet-header">
-        <h3 className="wallet-title">💰 הארנק שלי</h3>
-      </div>
-      
-      {/* הצגת הסכום */}
-      <div className="wallet-amount">
-        <span className="amount-value">{formatPrice(currentAmount)}</span>
-      </div>
-      
-      {/* פס התקדמות */}
-      <div className="wallet-bar">
-        <div 
-          className={`wallet-fill wallet-fill-${color}`}
-          style={{ width: `${percentage}%` }}
-          role="progressbar"
-          aria-valuenow={percentage}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label={`יתרת ארנק: ${percentage} אחוז`}
-        >
-          <span className="percentage-text">{percentage}%</span>
+    <div className="wallet-compact">
+      {/* מד דלק קומפקטי */}
+      <div className="fuel-gauge-compact">
+        {/* פסי הדלק */}
+        <div className="fuel-bars-compact">
+          {Array.from({ length: totalBars }, (_, index) => (
+            <div
+              key={index}
+              className={`fuel-bar ${index < filledBars ? `filled filled-${color}` : 'empty'}`}
+            >
+              <div className="bar-shine"></div>
+            </div>
+          ))}
         </div>
-      </div>
-      
-      {/* הודעת סטטוס */}
-      <div className="wallet-status" role="status" aria-live="polite">
-        {getStatusMessage()}
+        
+        {/* אייקון וסכום */}
+        <div className="wallet-info-compact">
+          <div className={`fuel-icon-compact fuel-icon-${color}`}>⛽</div>
+          <div className="amount-compact">{formatPrice(currentAmount)}</div>
+          <div className={`percentage-compact percentage-${color}`}>{percentage}%</div>
+        </div>
       </div>
     </div>
   );

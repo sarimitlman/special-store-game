@@ -5,6 +5,7 @@ export interface Product {
   price: number;
   image: string;
   category: string;
+  icon: string; // emoji או סמל לתצוגה מהירה
 }
 
 export interface CartItem extends Product {

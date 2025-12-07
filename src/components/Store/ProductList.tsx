@@ -2,11 +2,12 @@ import React from 'react';
 import './ProductList.css';
 import { formatPrice, canAffordProduct } from '../../utils/calculations';
 import type { ProductListProps } from '../../types';
+import { FaShoppingCart, FaBan } from 'react-icons/fa';
 
 const ProductList: React.FC<ProductListProps> = ({ products, onAddToCart, walletAmount }) => {
   return (
     <div className="product-list">
-      <h3 className="product-list-title">🛍️ מוצרים זמינים</h3>
+      <h3 className="product-list-title">🛍️ מוּצָרִים זְמִינִים</h3>
       <div className="products-grid">
         {products.map((product) => {
           const affordable = canAffordProduct(product.price, walletAmount);
@@ -16,18 +17,9 @@ const ProductList: React.FC<ProductListProps> = ({ products, onAddToCart, wallet
               key={product.id} 
               className={`product-card ${!affordable ? 'product-disabled' : ''}`}
             >
-              {/* תמונת המוצר */}
+              {/* אייקון המוצר */}
               <div className="product-image-container">
-                <img 
-                  src={product.image} 
-                  alt={product.name}
-                  className="product-image"
-                  onError={(e) => {
-                    // אם התמונה לא נטענה, להציג אמוג'י במקום
-                    e.currentTarget.style.display = 'none';
-                    e.currentTarget.parentElement!.innerHTML = '<div class="product-emoji">📦</div>';
-                  }}
-                />
+                <div className="product-icon">{product.icon}</div>
               </div>
               
               {/* פרטי המוצר */}
@@ -44,7 +36,17 @@ const ProductList: React.FC<ProductListProps> = ({ products, onAddToCart, wallet
                 disabled={!affordable}
                 aria-label={`הוסף ${product.name} לעגלה`}
               >
-                {affordable ? '➕ הוסף לעגלה' : '❌ לא מספיק כסף'}
+                {affordable ? (
+                  <>
+                    <FaShoppingCart className="button-icon" />
+                    <span>הוֹסֵף לָעֲגָלָה</span>
+                  </>
+                ) : (
+                  <>
+                    <FaBan className="button-icon" />
+                    <span>לֹא מַסְפִּיק כֶּסֶף</span>
+                  </>
+                )}
               </button>
             </div>
           );

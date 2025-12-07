@@ -57,12 +57,12 @@ const Store: React.FC<StoreProps> = ({ username, onCheckout }) => {
     const total = calculateTotal(cart);
     
     if (total > walletAmount) {
-      alert('❌ אין לך מספיק כסף! הסר מוצרים מהעגלה.');
+      alert('❌ אֵין לְךָ מַסְפִּיק כֶּסֶף! הָסֵר מוּצָרִים מֵהָעֲגָלָה.');
       return;
     }
 
     if (cart.length === 0) {
-      alert('⚠️ העגלה ריקה! הוסף מוצרים לפני התשלום.');
+      alert('⚠️ הָעֲגָלָה רֵיקָה! הוֹסֵף מוּצָרִים לִפְנֵי הַתַּשְׁלוּם.');
       return;
     }
 
@@ -77,11 +77,25 @@ const Store: React.FC<StoreProps> = ({ username, onCheckout }) => {
 
   return (
     <div className="store-screen">
+      {/* רקע עם כוכבים */}
+      <div className="stars-background">
+        <div className="star">⭐</div>
+        <div className="star">🌟</div>
+        <div className="star">✨</div>
+        <div className="star">💫</div>
+        <div className="star">⭐</div>
+        <div className="star">🌟</div>
+      </div>
+
       <div className="store-container">
-        {/* כותרת */}
+        {/* כותרת עם ניקוד */}
         <header className="store-header">
-          <h2 className="store-title">🛍️ ברוך הבא לחנות, {username}!</h2>
-          <p className="store-subtitle">בחר מוצרים והוסף אותם לעגלה</p>
+          <div className="header-decoration">🎪</div>
+          <h2 className="store-title">
+            🛍️ בָּרוּךְ הַבָּא לַחֲנוּת, <span className="username-highlight">{username}</span>! 🛍️
+          </h2>
+          <p className="store-subtitle">בְּחַר מוּצָרִים וְהוֹסֵף אוֹתָם לָעֲגָלָה 👇</p>
+          <div className="header-decoration">🎨</div>
         </header>
 
         {/* הארנק */}
@@ -108,16 +122,22 @@ const Store: React.FC<StoreProps> = ({ username, onCheckout }) => {
         {cart.length > 0 && (
           <div className="checkout-section">
             <div className="checkout-info">
-              <span className="checkout-info-label">סה"כ לתשלום:</span>
+              <span className="checkout-info-label">סְכוּם כּוֹלֵל:</span>
               <span className="checkout-info-amount">₪{total}</span>
             </div>
-            <button
-              className="checkout-button"
-              onClick={handleProceedToCheckout}
-              disabled={total > walletAmount}
-            >
-              {total > walletAmount ? '❌ אין מספיק כסף' : '💳 מעבר לתשלום'}
-            </button>
+            <div className="checkout-button-wrapper">
+              <div className="checkout-hint">👆 לְחַץ לְסַיֵּם! 👆</div>
+              <button
+                className="checkout-button"
+                onClick={handleProceedToCheckout}
+                disabled={total > walletAmount}
+              >
+                <span className="button-text">
+                  {total > walletAmount ? '❌ אֵין מַסְפִּיק כֶּסֶף' : '💳 מַעֲבָר לְתַשְׁלוּם'}
+                </span>
+                <span className="button-shine"></span>
+              </button>
+            </div>
           </div>
         )}
       </div>

@@ -1,105 +1,510 @@
-/* תיבת הארנק */
-.wallet {
-  background: white;
-  padding: 30px;
+/* מיכל הארנק קומפקטי */
+.wallet-compact {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+/* מד דלק קומפקטי */
+.fuel-gauge-compact {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(44, 62, 80, 0.95);
+  padding: 15px 20px;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.4),
+    0 0 0 3px rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+/* מיכל הארנק - גרסה ישנה */
+.wallet-container {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F0F8FF 100%);
+  padding: 30px;
+  border-radius: 30px;
+  box-shadow: 
+    0 15px 40px rgba(0, 0, 0, 0.2),
+    0 0 0 5px rgba(255, 255, 255, 0.8);
   transition: all 0.3s ease;
   margin-bottom: 30px;
+  animation: walletGlow 3s ease-in-out infinite;
+}
+
+@keyframes walletGlow {
+  0%, 100% {
+    box-shadow: 
+      0 15px 40px rgba(0, 0, 0, 0.2),
+      0 0 0 5px rgba(255, 255, 255, 0.8),
+      0 0 20px rgba(255, 217, 61, 0.3);
+  }
+  50% {
+    box-shadow: 
+      0 20px 50px rgba(0, 0, 0, 0.25),
+      0 0 0 6px rgba(255, 255, 255, 0.9),
+      0 0 35px rgba(255, 217, 61, 0.5);
+  }
 }
 
 /* צבעים שונים לפי יתרה */
 .wallet-green {
-  border: 4px solid #4CAF50;
+  border: 5px solid #4CAF50;
 }
 
 .wallet-yellow {
-  border: 4px solid #FFC107;
+  border: 5px solid #FFC107;
 }
 
 .wallet-orange {
-  border: 4px solid #FF9800;
+  border: 5px solid #FF9800;
 }
 
 .wallet-red {
-  border: 4px solid #F44336;
+  border: 5px solid #F44336;
 }
 
-/* כותרת */
+/* כותרת עם ניקוד */
 .wallet-header {
-  margin-bottom: 20px;
+  margin-bottom: 25px;
+  text-align: center;
 }
 
 .wallet-title {
-  font-size: 32px;
+  font-size: 38px;
   margin: 0;
   text-align: center;
-  color: #333;
+  color: #2C3E50;
+  font-weight: 900;
+  text-shadow: 2px 2px 4px rgba(255, 217, 61, 0.4);
+  animation: titlePulse 2s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
 }
 
 /* הצגת הסכום */
 .wallet-amount {
   text-align: center;
-  margin: 30px 0;
+  margin: 25px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.amount-label {
+  font-size: 24px;
+  font-weight: 700;
+  color: #34495E;
 }
 
 .amount-value {
-  font-size: 56px;
-  font-weight: bold;
-  color: #333;
+  font-size: 60px;
+  font-weight: 900;
+  color: #2C3E50;
+  text-shadow: 3px 3px 0px rgba(255, 217, 61, 0.3);
+  animation: amountBounce 1s ease-in-out infinite;
 }
 
-/* פס התקדמות */
-.wallet-bar {
-  width: 100%;
-  height: 40px;
-  background: #f0f0f0;
+@keyframes amountBounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* מד דלק */
+.fuel-gauge {
+  margin: 30px 0;
+  padding: 25px;
+  background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);
   border-radius: 20px;
-  overflow: hidden;
-  margin: 20px 0;
+  border: 4px solid #DEE2E6;
   position: relative;
 }
 
-.wallet-fill {
-  height: 100%;
-  transition: width 0.5s ease;
+.gauge-label {
+  font-size: 26px;
+  font-weight: 900;
+  color: #2C3E50;
+  text-align: center;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 2px rgba(255, 217, 61, 0.3);
+}
+
+.gauge-container {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: bold;
-  color: white;
+  gap: 30px;
 }
 
-.wallet-fill-green {
-  background: linear-gradient(90deg, #4CAF50, #66BB6A);
+/* פסי הדלק קומפקטיים */
+.fuel-bars-compact {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  width: 50px;
+  padding: 8px;
+  background: linear-gradient(135deg, #1A252F 0%, #2C3E50 100%);
+  border-radius: 12px;
+  border: 3px solid #000;
+  box-shadow: 
+    inset 0 3px 10px rgba(0, 0, 0, 0.6),
+    0 5px 20px rgba(0, 0, 0, 0.4);
 }
 
-.wallet-fill-yellow {
-  background: linear-gradient(90deg, #FFC107, #FFD54F);
+/* מידע הארנק קומפקטי */
+.wallet-info-compact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
-.wallet-fill-orange {
-  background: linear-gradient(90deg, #FF9800, #FFB74D);
+.fuel-icon-compact {
+  font-size: 40px;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.5));
+  animation: iconBounce 2s ease-in-out infinite;
 }
 
-.wallet-fill-red {
-  background: linear-gradient(90deg, #F44336, #E57373);
+@keyframes iconBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
-.percentage-text {
-  font-size: 20px;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+.amount-compact {
+  font-size: 28px;
+  font-weight: 900;
+  color: #FFD700;
+  text-shadow: 
+    0 0 10px rgba(255, 215, 0, 0.8),
+    2px 2px 4px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
 }
 
-/* הודעת סטטוס */
+.percentage-compact {
+  font-size: 24px;
+  font-weight: 900;
+  text-shadow: 
+    0 0 10px currentColor,
+    2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* פסי הדלק - אנכיים כמו מד דלק במכונית */
+.fuel-bars {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 5px;
+  width: 120px;
+  margin: 0 auto 20px;
+  padding: 15px;
+  background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+  border-radius: 20px;
+  border: 5px solid #1A252F;
+  box-shadow: 
+    inset 0 5px 15px rgba(0, 0, 0, 0.4),
+    0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.fuel-bar {
+  width: 100%;
+  height: 14px;
+  background: linear-gradient(90deg, #1A1A1A 0%, #2C2C2C 100%);
+  border-radius: 4px;
+  border: 2px solid #000;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 
+    inset 0 2px 5px rgba(0, 0, 0, 0.5),
+    0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* פס בגרסה קומפקטית */
+.fuel-bars-compact .fuel-bar {
+  height: 10px;
+  border-radius: 3px;
+  border: 1.5px solid #000;
+}
+
+/* פס מלא - ירוק */
+.fuel-bar.filled-green {
+  background: linear-gradient(90deg, #00FF00 0%, #00CC00 50%, #00FF00 100%);
+  border-color: #00FF00;
+  box-shadow: 
+    inset 0 2px 8px rgba(255, 255, 255, 0.6),
+    0 0 20px rgba(0, 255, 0, 0.8),
+    inset 0 -2px 8px rgba(0, 150, 0, 0.4);
+  animation: barGlow 2s ease-in-out infinite;
+}
+
+/* פס מלא - צהוב */
+.fuel-bar.filled-yellow {
+  background: linear-gradient(90deg, #FFFF00 0%, #FFD700 50%, #FFFF00 100%);
+  border-color: #FFFF00;
+  box-shadow: 
+    inset 0 2px 8px rgba(255, 255, 255, 0.6),
+    0 0 20px rgba(255, 255, 0, 0.8),
+    inset 0 -2px 8px rgba(200, 180, 0, 0.4);
+  animation: barGlow 2s ease-in-out infinite;
+}
+
+/* פס מלא - כתום */
+.fuel-bar.filled-orange {
+  background: linear-gradient(90deg, #FF9900 0%, #FF6600 50%, #FF9900 100%);
+  border-color: #FF9900;
+  box-shadow: 
+    inset 0 2px 8px rgba(255, 255, 255, 0.6),
+    0 0 20px rgba(255, 153, 0, 0.8),
+    inset 0 -2px 8px rgba(200, 100, 0, 0.4);
+  animation: barPulse 1.5s ease-in-out infinite;
+}
+
+/* פס מלא - אדום */
+.fuel-bar.filled-red {
+  background: linear-gradient(90deg, #FF0000 0%, #CC0000 50%, #FF0000 100%);
+  border-color: #FF0000;
+  box-shadow: 
+    inset 0 2px 8px rgba(255, 255, 255, 0.6),
+    0 0 25px rgba(255, 0, 0, 1),
+    inset 0 -2px 8px rgba(150, 0, 0, 0.4);
+  animation: barAlert 1s ease-in-out infinite;
+}
+
+@keyframes barGlow {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes barPulse {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.3);
+  }
+}
+
+@keyframes barAlert {
+  0%, 100% {
+    filter: brightness(1);
+    box-shadow: 
+      inset 0 2px 8px rgba(255, 255, 255, 0.6),
+      0 0 25px rgba(255, 0, 0, 1),
+      inset 0 -2px 8px rgba(150, 0, 0, 0.4);
+  }
+  50% {
+    filter: brightness(1.5);
+    box-shadow: 
+      inset 0 2px 8px rgba(255, 255, 255, 0.8),
+      0 0 35px rgba(255, 0, 0, 1),
+      inset 0 -2px 8px rgba(150, 0, 0, 0.6);
+  }
+}
+
+/* פס ריק */
+.fuel-bar.empty {
+  background: linear-gradient(90deg, #1A1A1A 0%, #2C2C2C 100%);
+  opacity: 0.5;
+}
+
+/* ברק על הפסים */
+.bar-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: shine 3s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* אחוזים */
+.gauge-percentage {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.percentage-value {
+  font-size: 48px;
+  font-weight: 900;
+  text-shadow: 
+    0 0 10px rgba(255, 255, 255, 0.8),
+    2px 2px 4px rgba(0, 0, 0, 0.3);
+  animation: percentagePulse 2s ease-in-out infinite;
+}
+
+@keyframes percentagePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.percentage-green {
+  color: #00FF00;
+  text-shadow: 
+    0 0 15px rgba(0, 255, 0, 0.8),
+    2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.percentage-yellow {
+  color: #FFFF00;
+  text-shadow: 
+    0 0 15px rgba(255, 255, 0, 0.8),
+    2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.percentage-orange {
+  color: #FF9900;
+  text-shadow: 
+    0 0 15px rgba(255, 153, 0, 0.8),
+    2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.percentage-red {
+  color: #FF0000;
+  text-shadow: 
+    0 0 20px rgba(255, 0, 0, 1),
+    2px 2px 4px rgba(0, 0, 0, 0.3);
+  animation: percentageAlert 1s ease-in-out infinite;
+}
+
+@keyframes percentageAlert {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* אייקון דלק */
+.fuel-icon {
+  font-size: 70px;
+  animation: fuelBounce 2s ease-in-out infinite;
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.4));
+  flex-shrink: 0;
+}
+
+.fuel-icon-green {
+  filter: drop-shadow(0 5px 15px rgba(0, 255, 0, 0.5));
+}
+
+.fuel-icon-yellow {
+  filter: drop-shadow(0 5px 15px rgba(255, 255, 0, 0.5));
+}
+
+.fuel-icon-orange {
+  filter: drop-shadow(0 5px 15px rgba(255, 153, 0, 0.5));
+}
+
+.fuel-icon-red {
+  animation: fuelAlert 1s ease-in-out infinite;
+}
+
+@keyframes fuelBounce {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-5deg);
+  }
+}
+
+@keyframes fuelAlert {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 5px 20px rgba(255, 0, 0, 0.8));
+  }
+  50% {
+    transform: scale(1.2);
+    filter: drop-shadow(0 10px 35px rgba(255, 0, 0, 1));
+  }
+}
+
+/* הודעת סטטוס עם ניקוד */
 .wallet-status {
   text-align: center;
-  font-size: 24px;
-  font-weight: bold;
-  margin-top: 20px;
-  padding: 15px;
-  border-radius: 10px;
-  background: #f8f9fa;
+  font-size: 28px;
+  font-weight: 900;
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 15px;
+  line-height: 1.6;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.status-green {
+  background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+  color: #2E7D32;
+  border: 3px solid #4CAF50;
+}
+
+.status-yellow {
+  background: linear-gradient(135deg, #FFF9E6, #FFECB3);
+  color: #F57F17;
+  border: 3px solid #FFC107;
+}
+
+.status-orange {
+  background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+  color: #E65100;
+  border: 3px solid #FF9800;
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+.status-red {
+  background: linear-gradient(135deg, #FFEBEE, #FFCDD2);
+  color: #C62828;
+  border: 3px solid #F44336;
+  animation: statusAlert 1s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes statusAlert {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 5px 15px rgba(244, 67, 54, 0.3);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(244, 67, 54, 0.6);
+  }
 }
 
 /* התאמה למסכים קטנים */

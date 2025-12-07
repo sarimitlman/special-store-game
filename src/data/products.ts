@@ -7,35 +7,40 @@ export const products: Product[] = [
     name: "לחם",
     price: 5,
     image: "/assets/images/products/bread.png",
-    category: "מאפים"
+    category: "מאפים",
+    icon: "🍞"
   },
   {
     id: 2,
     name: "חלב",
     price: 6,
     image: "/assets/images/products/milk.png",
-    category: "חלב ומוצריו"
+    category: "חלב ומוצריו",
+    icon: "🥛"
   },
   {
     id: 3,
     name: "תפוח",
     price: 3,
     image: "/assets/images/products/apple.png",
-    category: "פירות"
+    category: "פירות",
+    icon: "🍎"
   },
   {
     id: 4,
     name: "עוגיות",
     price: 8,
     image: "/assets/images/products/cookies.png",
-    category: "חטיפים"
+    category: "חטיפים",
+    icon: "🍪"
   },
   {
     id: 5,
     name: "מיץ",
     price: 7,
     image: "/assets/images/products/juice.png",
-    category: "משקאות"
+    category: "משקאות",
+    icon: "🧃"
   }
 ];
 
